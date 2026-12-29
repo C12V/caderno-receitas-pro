@@ -110,34 +110,30 @@
 
   function renderTags() {
     const tags = allTags();
-    const frag = document.createDocumentFragment();
+    const sel = document.createElement("select");
+    sel.id = "tag-select";
+    sel.setAttribute("aria-label", "Filtrar por categoria");
 
-    const allBtn = document.createElement("button");
-    allBtn.type = "button";
-    allBtn.className = state.activeTag === "" ? "chip active" : "chip";
-    allBtn.textContent = "Todas";
-    allBtn.addEventListener("click", function () {
-      state.activeTag = "";
-      renderTags();
-      renderList();
-    });
-    frag.appendChild(allBtn);
+    const allOpt = document.createElement("option");
+    allOpt.value = "";
+    allOpt.textContent = "Todas as categorias";
+    if (state.activeTag === "") allOpt.selected = true;
+    sel.appendChild(allOpt);
 
     for (let i = 0; i < tags.length; i += 1) {
-      const tag = tags[i];
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = state.activeTag === tag ? "chip active" : "chip";
-      btn.textContent = tag;
-      btn.addEventListener("click", function () {
-        state.activeTag = tag;
-        renderTags();
-        renderList();
-      });
-      frag.appendChild(btn);
+      const opt = document.createElement("option");
+      opt.value = tags[i];
+      opt.textContent = tags[i].charAt(0).toUpperCase() + tags[i].slice(1);
+      if (state.activeTag === tags[i]) opt.selected = true;
+      sel.appendChild(opt);
     }
 
-    els.tagFilters.replaceChildren(frag);
+    sel.addEventListener("change", function () {
+      state.activeTag = sel.value;
+      renderList();
+    });
+
+    els.tagFilters.replaceChildren(sel);
   }
 
   function renderList() {
@@ -160,7 +156,7 @@
       const title = document.createElement("strong");
       title.textContent = r.title;
       const meta = document.createElement("span");
-      meta.textContent = r.servings + " porcoes · " + (r.prepMinutes || 0) + " min";
+      meta.textContent = r.servings + " porções · " + (r.prepMinutes || 0) + " min";
 
       btn.appendChild(title);
       btn.appendChild(meta);
@@ -196,8 +192,16 @@
     const head = document.createElement("div");
     head.className = "view-head";
 
+    const titleGroup = document.createElement("div");
     const h2 = document.createElement("h2");
     h2.textContent = recipe.title;
+    titleGroup.appendChild(h2);
+    if (recipe.tags && recipe.tags.length > 0) {
+      const tagsLine = document.createElement("div");
+      tagsLine.className = "recipe-tags-line";
+      tagsLine.textContent = recipe.tags.join(" · ");
+      titleGroup.appendChild(tagsLine);
+    }
 
     const actions = document.createElement("div");
     actions.className = "btn-row";
@@ -229,7 +233,7 @@
 
     actions.appendChild(editBtn);
     actions.appendChild(delBtn);
-    head.appendChild(h2);
+    head.appendChild(titleGroup);
     head.appendChild(actions);
 
     const metaRow = document.createElement("div");
@@ -241,7 +245,7 @@
     const scaler = document.createElement("div");
     scaler.className = "scaler";
     const scLabel = document.createElement("span");
-    scLabel.textContent = "Porcoes: ";
+    scLabel.textContent = "Porções: ";
     const minus = document.createElement("button");
     minus.type = "button";
     minus.className = "btn-icon";
@@ -313,7 +317,12 @@
     stepSection.appendChild(stepTitle);
     stepSection.appendChild(stepList);
 
-    els.recipeView.replaceChildren(head, metaRow, ingSection, stepSection);
+    const spread = document.createElement("div");
+    spread.className = "recipe-spread";
+    spread.appendChild(ingSection);
+    spread.appendChild(stepSection);
+
+    els.recipeView.replaceChildren(head, metaRow, spread);
   }
 
   function renderTimers(timers) {
@@ -400,7 +409,7 @@
     const fmt = window.KitchenFractions.formatQuantity;
     els.convOutput.textContent =
       res.grams + " g  |  " +
-      fmt(res.cups) + " xic  |  " +
+      fmt(res.cups) + " xíc  |  " +
       fmt(res.tbsp) + " c.s.  |  " +
       fmt(res.tsp) + " c.c.";
   }
