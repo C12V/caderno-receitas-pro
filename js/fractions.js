@@ -62,11 +62,11 @@
 
   const CONVERSIONS = [
     { item: "Farinha de trigo", cup: 120, tbsp: 7.5, tsp: 2.5 },
-    { item: "Acucar refinado", cup: 180, tbsp: 12, tsp: 4 },
+    { item: "Açúcar refinado", cup: 180, tbsp: 12, tsp: 4 },
     { item: "Manteiga", cup: 200, tbsp: 12.5, tsp: 4.2 },
-    { item: "Agua ou leite", cup: 240, tbsp: 15, tsp: 5 },
+    { item: "Água ou leite", cup: 240, tbsp: 15, tsp: 5 },
     { item: "Arroz cru", cup: 185, tbsp: 11.5, tsp: 3.8 },
-    { item: "Cacau em po", cup: 90, tbsp: 5.6, tsp: 1.9 },
+    { item: "Cacau em pó", cup: 90, tbsp: 5.6, tsp: 1.9 },
   ];
 
   function convertMeasure(itemName, fromUnit, amount) {
