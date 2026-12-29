@@ -8,9 +8,10 @@
 </head>
 <body>
   <header class="topbar">
-    <div>
+    <div class="masthead">
+      <span class="masthead-kicker">Cozinha de Casa · Edição de Bancada</span>
       <h1>Caderno de Receitas</h1>
-      <p>Ajuste porcoes, converta medidas e acompanhe timers sem sair da tela.</p>
+      <p>Ajuste porções, converta medidas caseiras e acompanhe timers sem sair da tela.</p>
     </div>
     <div class="btn-row">
       <button id="kitchen-toggle-btn" type="button" class="btn btn-secondary">Modo Cozinha</button>
@@ -24,21 +25,25 @@
   </header>
 
   <div class="layout">
-    <aside class="panel sidebar" aria-label="Lista e busca de receitas">
+    <aside class="sidebar" aria-label="Índice de receitas">
+      <h2 class="sidebar-heading">Índice</h2>
       <div class="field">
-        <label for="search-input">Buscar por nome, ingrediente ou tag</label>
+        <label for="search-input">Buscar receita ou ingrediente</label>
         <input id="search-input" type="search" placeholder="Ex.: frango, doce, alho">
       </div>
-      <div id="tag-filters" class="tag-filters"></div>
+      <div class="field">
+        <label for="tag-select">Categoria</label>
+        <div id="tag-filters" class="tag-filters"></div>
+      </div>
       <div id="recipe-list" class="recipe-list"></div>
     </aside>
 
     <main class="main-col">
-      <article id="recipe-view" class="panel" aria-label="Receita selecionada"></article>
+      <article id="recipe-view" class="recipe-sheet" aria-label="Receita selecionada"></article>
 
       <div class="tools-grid">
-        <section class="panel" aria-label="Conversor de medidas">
-          <h2>Conversor Rapido</h2>
+        <section class="tool-panel" aria-label="Conversor de medidas">
+          <h2>Conversor Rápido</h2>
           <div class="tool-form">
             <div class="field">
               <label for="conv-item">Ingrediente</label>
@@ -48,9 +53,9 @@
               <label for="conv-unit">Unidade</label>
               <select id="conv-unit">
                 <option value="gramas">gramas (g)</option>
-                <option value="xicara">xicara</option>
+                <option value="xicara">xícara</option>
                 <option value="colher_sopa">colher de sopa</option>
-                <option value="colher_cha">colher de cha</option>
+                <option value="colher_cha">colher de chá</option>
               </select>
             </div>
             <div class="field">
@@ -61,7 +66,7 @@
           <div id="conv-output" class="conv-output"></div>
         </section>
 
-        <section class="panel" aria-label="Timers simultaneos">
+        <section class="tool-panel" aria-label="Timers simultâneos">
           <h2>Timers da Cozinha</h2>
           <div class="tool-form">
             <div class="field">
@@ -84,12 +89,12 @@
     <div class="modal-card">
       <h2 id="editor-title">Nova Receita</h2>
       <div class="field">
-        <label for="ed-title">Titulo</label>
+        <label for="ed-title">Título</label>
         <input id="ed-title" type="text">
       </div>
       <div class="two-col">
         <div class="field">
-          <label for="ed-servings">Porcoes</label>
+          <label for="ed-servings">Porções</label>
           <input id="ed-servings" type="number" min="1" value="4">
         </div>
         <div class="field">
@@ -98,8 +103,8 @@
         </div>
       </div>
       <div class="field">
-        <label for="ed-tags">Tags (separadas por virgula)</label>
-        <input id="ed-tags" type="text" placeholder="almoco, rapida">
+        <label for="ed-tags">Tags (separadas por vírgula)</label>
+        <input id="ed-tags" type="text" placeholder="almoço, rápida">
       </div>
       <div class="field">
         <label for="ed-ingredients">Ingredientes (um por linha: quantidade | unidade | nome)</label>
